@@ -155,7 +155,7 @@ typedef unsigned    long fexcept_t;
 typedef unsigned bid__int64 fexcept_t;
 #endif
 #else
-#if defined(__QNX__) || defined(__CYGWIN__)
+#if defined(__QNX__) || defined(__CYGWIN__) || defined(__aarch64__)
 #include <fenv.h>
 #else
 #if (defined(_WIN32) || defined(_WIN64))
