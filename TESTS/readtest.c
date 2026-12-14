@@ -1964,7 +1964,7 @@ main (int argc, char *argv[]) {
   } else {
       printf ("Total tests: %d\n", tests);
   }
-  return 0;
+  return fail_res || fail_status;
 
 }
 
