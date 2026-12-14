@@ -61,9 +61,7 @@ static CONSTEXPR_ __forceinline int __builtin_ctzll(unsigned long long x)
     return (int)r;
 #endif
 #else
-    int l = __builtin_ctz((unsigned)x);
-    int h = __builtin_ctz((unsigned)(x >> 32)) + 32;
-    return !!((unsigned)x) ? l : h;
+    return (unsigned)x ? __builtin_ctz((unsigned)x) : __builtin_ctz((unsigned)(x >> 32)) + 32;
 #endif
 }
 
@@ -120,9 +118,7 @@ static CONSTEXPR_ __forceinline int __builtin_clzll(unsigned long long x)
     return (int)(r ^ 63);
 #endif
 #else
-    int l = __builtin_clz((unsigned)x) + 32;
-    int h = __builtin_clz((unsigned)(x >> 32));
-    return !!((unsigned)(x >> 32)) ? h : l;
+    return (unsigned)(x >> 32) ? __builtin_clz((unsigned)(x >> 32)) : __builtin_clz((unsigned)x) + 32;
 #endif
 }
 
